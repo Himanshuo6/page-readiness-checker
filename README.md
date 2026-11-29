@@ -1,3 +1,5 @@
+<img src="public/logo.png" width="72" alt="" align="left">
+
 # Page Readiness Checker for SitecoreAI
 
 A Sitecore Marketplace app that sits in the Page Builder's context panel and tells you whether the page you're editing is ready to publish. It checks SEO, accessibility, AI discoverability and basic content quality, gives the page a score, and for the common problems (missing meta description, short title, missing alt text) it can draft a fix and save it straight to the page field.
