@@ -14,7 +14,15 @@ On most projects I've worked on, SEO and accessibility issues get found after th
 
 I wanted the checks to happen while the author is still on the page, inside SitecoreAI, with a quick way to fix the easy ones. The Marketplace SDK made that possible without touching the head application or the content model.
 
-## Screenshots
+## Running in SitecoreAI
+
+Here it is installed as a custom Marketplace app and running in the context panel of a live SitecoreAI Page Builder, checking the Home page of a test site:
+
+![Page Readiness Checker running in the SitecoreAI Page Builder](docs/06-live-sitecoreai-page-builder.png)
+
+It picked up the open page and language from the Page Builder, pulled the rendered HTML (52 words, 19 images, 35 links, 11 headings) and scored it 70/C. The main issues are a 7-character page title, a 30-character meta description and a missing Open Graph image, and both text issues have an AI Fix button.
+
+## Screenshots from the demo
 
 | Page that needs work | AI Fix suggestion | Page that's ready | Dark mode |
 |---|---|---|---|
