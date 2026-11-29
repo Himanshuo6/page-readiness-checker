@@ -79,6 +79,8 @@ npm run dev     # then open http://localhost:3000/demo
 npm test
 ```
 
+On `/demo` you can switch between the two sample pages, or paste any public URL (your own site's live pages, for example) into the box at the top. You can also link straight to a check with `/demo?url=https://www.example.com/page`. When checking a URL, AI Fix suggestions are copy-only, since there are no Sitecore fields to save to.
+
 For LLM suggestions, copy `.env.example` to `.env.local` and set `ANTHROPIC_API_KEY`.
 
 | Variable | Default | |

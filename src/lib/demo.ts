@@ -107,3 +107,21 @@ export function createDemoDataSource(): PageDataSource {
     },
   };
 }
+
+/** Audits any public URL via /api/fetch-page. No fields are known, so fixes are copy-only. */
+export function createUrlDataSource(): PageDataSource {
+  return {
+    async getHtml(ref) {
+      const res = await fetch(`/api/fetch-page?url=${encodeURIComponent(ref.id)}`);
+      const data = (await res.json()) as { html?: string; error?: string };
+      if (!res.ok || !data.html) throw new Error(data.error ?? `Request failed (${res.status})`);
+      return data.html;
+    },
+    async getFields() {
+      return {};
+    },
+    async updateFields() {
+      throw new Error("Saving is only available inside SitecoreAI.");
+    },
+  };
+}

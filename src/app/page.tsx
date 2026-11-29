@@ -13,7 +13,7 @@ export default function Home() {
           Extension route (Pages Context Panel): <code>/pages-contextpanel-extension</code>
         </li>
         <li>
-          <Link href="/demo">Open the demo</Link> to try it with sample pages, without a Sitecore tenant.
+          <Link href="/demo">Open the demo</Link> to try it with sample pages or any public URL, without a Sitecore tenant.
         </li>
       </ul>
     </main>

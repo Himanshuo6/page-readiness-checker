@@ -83,7 +83,7 @@ export default function ReadinessPanel({ page, source, banner }: Props) {
         <div>
           <h1>Page Readiness</h1>
           <p className="prc-sub">
-            {page ? <>{page.name} · {page.language.toUpperCase()}</> : "Waiting for page context…"}
+            {page ? <>{page.name}{page.language ? ` · ${page.language.toUpperCase()}` : ""}</> : "Waiting for page context…"}
           </p>
         </div>
         <button className="btn btn-ghost" onClick={run} disabled={loading || !page} aria-label="Re-run checks">
