@@ -273,6 +273,17 @@ function FindingRow({
               <textarea id={`s-${finding.id}`} value={draft} onChange={(e) => setDraft(e.target.value)} rows={3} />
               <div className="suggestion-meta">{draft.length} characters</div>
               {suggestion.note && <p className="hint">{suggestion.note}</p>}
+              {targetField && (
+                <div className="field-current">
+                  Current value of “{targetField}”: <code>{fields[targetField] || "(empty)"}</code>
+                  {targetField.toLowerCase() === "title" && (
+                    <p className="warn">
+                      On many templates the Title field is also shown as the page heading. Check where it
+                      appears before you apply. Copy is the safer choice if you only want to change the browser title.
+                    </p>
+                  )}
+                </div>
+              )}
               <div className="actions">
                 {targetField ? (
                   <button className="btn btn-primary" onClick={apply} disabled={busy !== null || !draft.trim()}>

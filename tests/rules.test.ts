@@ -77,3 +77,13 @@ describe("helpers", () => {
     expect(resolveField("altText", fields)).toBeUndefined();
   });
 });
+
+describe("tidy suggestions", () => {
+  it("calms shouty headings and builds 'Heading | Brand' titles", async () => {
+    const { tidy } = await import("../src/lib/heuristics");
+    expect(tidy("BUILT FOR THE RIDE OF YOUR LIFE!!")).toBe("Built for the ride of your life!");
+    expect(tidy("Be a Part of Our Family..!")).toBe("Be a Part of Our Family!");
+    const t = heuristicSuggestion({ kind: "metaTitle", pageTitle: "BizAuto", pageText: "BUILT FOR THE RIDE OF YOUR LIFE!!\nPower. Precision. Performance." });
+    expect(t).toBe("Built for the ride of your life | BizAuto");
+  });
+});

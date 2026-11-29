@@ -13,7 +13,7 @@ export function heuristicSuggestion(req: SuggestRequest): string {
   switch (req.kind) {
     case "metaTitle":
     case "ogTitle":
-      return clamp(title || "Untitled page", LIMITS.titleMax);
+      return buildTitle(tidy(firstLine), tidy(req.pageTitle), title);
     case "metaDescription":
     case "ogDescription": {
       let out = "";
@@ -23,11 +23,35 @@ export function heuristicSuggestion(req: SuggestRequest): string {
         out = (out + " " + s).trim();
         if (out.length >= LIMITS.descriptionMin) break;
       }
-      return out || clamp(req.pageText.split(/\n+/).join(". "), LIMITS.descriptionMax);
+      return tidy(out || clamp(req.pageText.split(/\n+/).join(". "), LIMITS.descriptionMax));
     }
     case "altText":
       return altFromFileName(req.target ?? "");
   }
+}
+
+/**
+ * "Heading | Brand" when the current title is short (usually just the site name),
+ * otherwise the tidied heading or existing title, kept within the length limit.
+ */
+function buildTitle(heading: string, current: string, fallback: string): string {
+  const head = heading.replace(/[.!?:;,]+$/, "");
+  if (head && current && current.length < LIMITS.titleMin && !head.toLowerCase().includes(current.toLowerCase())) {
+    const combined = `${head} | ${current}`;
+    if (combined.length <= LIMITS.titleMax) return combined;
+  }
+  return clamp(head || tidy(fallback) || "Untitled page", LIMITS.titleMax);
+}
+
+/** Calms down shouty copy: ALL CAPS → sentence case, "!!" / "..!" → single mark. */
+export function tidy(input: string): string {
+  let s = input.replace(/\s+/g, " ").trim();
+  const letters = s.replace(/[^A-Za-z]/g, "");
+  const upper = s.replace(/[^A-Z]/g, "");
+  if (letters.length >= 8 && upper.length / letters.length > 0.7) {
+    s = s.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, (m) => m.toUpperCase());
+  }
+  return s.replace(/\.{2,}(?=[!?])/g, "").replace(/([!?])\1+/g, "$1").replace(/\.{4,}/g, "…");
 }
 
 /** Sentences from paragraph-like lines first (8+ words); headings and short labels are skipped. */
